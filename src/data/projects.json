@@ -3,8 +3,8 @@
     "id": "2",
     "title": "DLSB-TI FIFO",
     "title_en": "DLSB-TI FIFO",
-    "description": "Aplikasi berbasis web untuk mendigitalisasi sistem peminjaman dan sirkulasi inventaris barang di Jurusan Teknik Informatika Universitas Malikussaleh. Sistem ini menerapkan logika FIFO (First In, First Out) untuk memastikan keakuratan data dan manajemen stok yang efisien.",
-    "description_en": "Web-based application to digitalize the loan and circulation system of inventory items in the Informatics Engineering Department of Malikussaleh University. The system applies FIFO (First In, First Out) logic to ensure data accuracy and efficient stock management.",
+    "description": "Aplikasi web Digitalisasi Layanan Sirkulasi Barang (DLSB FIFO) yang dibangun dengan PHP dan MySQL untuk mengelola inventaris serta peminjaman dan pengembalian barang secara terstruktur. Dilengkapi autentikasi multi-peran (Administrator & Mahasiswa), dashboard statistik real-time, validasi ketersediaan stok otomatis, manajemen data peminjam & barang, halaman detail transaksi siap cetak, serta ekspor laporan ke Excel (.xls) per rentang tanggal maupun bulanan. Di-deploy secara serverless di Vercel dengan database MySQL Cloud (Aiven).",
+    "description_en": "A web-based Inventory Circulation & Lending Management System (DLSB FIFO) built with PHP and MySQL to streamline item tracking, borrowing, and return workflows. Features role-based authentication (Administrator & Student), a real-time analytics dashboard, automated stock availability validation, borrower & inventory management, printable transaction receipts, and Excel (.xls) report exports by date range or month. Deployed serverlessly on Vercel with Aiven Cloud MySQL.",
     "image": "/project-image-1785175692148.png",
     "fallbackImg": "https://placehold.co/600x400/020617/818cf8?text=Sistem+FIFO+Inventaris",
     "tags": [
