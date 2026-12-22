@@ -1,8 +1,8 @@
 [
   {
     "id": "2",
-    "title": "DLSB-TI FIFO",
-    "title_en": "DLSB-TI FIFO",
+    "title": "DLSB FIFO",
+    "title_en": "DLSB FIFO",
     "description": "Aplikasi web Digitalisasi Layanan Sirkulasi Barang (DLSB FIFO) yang dibangun dengan PHP dan MySQL untuk mengelola inventaris serta peminjaman dan pengembalian barang secara terstruktur. Dilengkapi autentikasi multi-peran (Administrator & Mahasiswa), dashboard statistik real-time, validasi ketersediaan stok otomatis, manajemen data peminjam & barang, halaman detail transaksi siap cetak, serta ekspor laporan ke Excel (.xls) per rentang tanggal maupun bulanan. Di-deploy secara serverless di Vercel dengan database MySQL Cloud (Aiven).",
     "description_en": "A web-based Inventory Circulation & Lending Management System (DLSB FIFO) built with PHP and MySQL to streamline item tracking, borrowing, and return workflows. Features role-based authentication (Administrator & Student), a real-time analytics dashboard, automated stock availability validation, borrower & inventory management, printable transaction receipts, and Excel (.xls) report exports by date range or month. Deployed serverlessly on Vercel with Aiven Cloud MySQL.",
     "image": "/project-image-1797350238902.png",
