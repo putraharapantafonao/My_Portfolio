@@ -24,7 +24,7 @@
     "title_en": "DevMate AI",
     "description": "DevMate AI adalah asisten coding berbasis AI yang dibangun sebagai Final Project program Maju Bareng AI untuk membantu developer melakukan debugging, review kode, penjelasan kode, dan pembuatan dokumentasi. Aplikasi ini memiliki 5 mode kerja (Chat umum, Debug error, Review kode, Jelaskan kode, Buat dokumentasi), pilihan model Cepat (gemini-3.5-flash-lite) dan Pintar (gemini-3.8-flash), lampiran file kode hingga 1 MB, jawaban streaming dengan fitur buat ulang jawaban, riwayat percakapan yang dapat diunduh sebagai Markdown, serta pembatasan pemakaian. Dibangun menggunakan Python, Streamlit, LangChain, dan Google Gemini API.",
     "description_en": "DevMate AI is an AI-powered coding assistant built as the Final Project for the Maju Bareng AI program to help developers with debugging, code reviews, code explanations, and documentation generation. The application features 5 working modes (General chat, Debug error, Code review, Explain code, Generate documentation), model selection between Fast (gemini-3.5-flash-lite) and Smart (gemini-3.8-flash), code file attachments up to 1 MB, streaming responses with a regenerate button, downloadable Markdown session history, and usage rate limits. Built with Python, Streamlit, LangChain, and the Google Gemini API.",
-    "image": "/project-image-1797920983888.png",
+    "image": "/project-image-1797921000027.png",
     "fallbackImg": "https://placehold.co/600x400/0a1628/00f5d4?text=DevMate+AI",
     "tags": [
       "AI & ML",
