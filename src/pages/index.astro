@@ -42,7 +42,7 @@ const t = {
     detailUniv: "Universitas",
     statEducation: "Pendidikan",
     statProjects: "Karya Proyek",
-    statCerts: "Sertifikat",
+    statCerts: "Licenses & certifications",
     statPubs: "Karya Ilmiah",
     techFocus: "Teknologi Utama"
   },
@@ -70,7 +70,7 @@ const t = {
     detailUniv: "University",
     statEducation: "Education",
     statProjects: "Projects Built",
-    statCerts: "Certificates",
+    statCerts: "Licenses & certifications",
     statPubs: "Publications",
     techFocus: "Core Tech Stack"
   }
@@ -120,66 +120,44 @@ function getSkillIcon(name: string) {
     <!-- 2. HERO SECTION -->
     <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 md:pt-20 md:pb-28 flex flex-col-reverse md:flex-row items-center justify-between gap-12 relative overflow-hidden">
       <!-- Glow background -->
-      <div class="absolute -top-40 -left-40 w-96 h-96 radial-orange-glow rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 right-0 w-96 h-96 radial-orange-glow rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-40 -left-40 w-96 h-96 radial-cyan-glow rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 radial-cyan-glow rounded-full blur-3xl pointer-events-none"></div>
 
       <!-- Teks & CTA (Kiri) -->
       <div class="flex-1 flex flex-col items-start z-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151C25] border border-[#29323C] text-[#F5A623] text-xs font-bold mb-6">
-          <span class="w-2 h-2 rounded-full bg-[#F5A623] animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-cyan-600 dark:text-cyan-400 text-xs font-bold mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
           {t.statusOpen}
         </div>
         
-        <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-[#F5F5F5] leading-tight tracking-tight mb-4 flex flex-col items-start">
-          <span class="mb-2">{lang === 'en' ? "Hello, I'm" : "Halo, Saya"}</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[var(--text-primary)] leading-tight tracking-tight mb-4 flex flex-col items-start">
+          <span class="mb-1">{lang === 'en' ? "Hello, I'm" : "Halo, Saya"}</span>
           <span class="inline-block min-h-[2.2em] leading-[1.1]">
-            <span id="typing-name" class="text-gold-gradient inline [box-decoration-break:clone]" data-name={profile.name}></span><span class="inline-block w-[4px] h-[36px] md:h-[48px] lg:h-[64px] bg-[#F5A623] animate-[blink_0.8s_step-end_infinite] ml-1 rounded-full align-bottom relative -bottom-1 md:-bottom-2"></span>
+            <span id="typing-name" class="text-cyan-gradient inline [box-decoration-break:clone]" data-name={profile.name}></span><span class="inline-block w-[4px] h-[36px] md:h-[44px] lg:h-[56px] bg-cyan-500 animate-[blink_0.8s_step-end_infinite] ml-1 rounded-full align-bottom relative -bottom-1"></span>
           </span>
         </h1>
         
-        <p class="text-lg md:text-xl font-bold text-[#F5A623] mb-4">
+        <p class="text-lg md:text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-4">
           {getField(profile, 'role')}
         </p>
         
-        <p class="text-[#A1A1AA] text-base md:text-lg mb-8 max-w-lg leading-relaxed">
+        <p class="text-[var(--text-secondary)] text-base md:text-lg mb-8 max-w-lg leading-relaxed">
           {getField(profile, 'short_bio')}
         </p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#contact" class="btn-gold px-7 py-3.5 text-sm flex items-center gap-2">
-            <i class="fas fa-envelope"></i>
+        <div class="flex flex-wrap items-center gap-4 mb-8">
+          <a href="/projects" class="btn-cyan px-7 py-3.5 text-sm flex items-center gap-2">
+            {lang === 'en' ? 'View My Work' : 'Lihat Karya Saya'}
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn-outline-cyan px-7 py-3.5 text-sm flex items-center gap-2">
+            <i class="fas fa-comment-dots"></i>
             {t.contactMe}
           </a>
-          <a href="/projects" class="btn-outline-gold px-7 py-3.5 text-sm flex items-center gap-2">
-            <i class="fas fa-layer-group"></i>
-            {lang === 'en' ? 'View Projects' : 'Lihat Proyek'}
-          </a>
-        </div>
-      </div>
-
-      <!-- Gambar Profil & Sosial Media (Kanan) -->
-      <div class="flex-1 w-full flex flex-col items-center md:items-end z-10 relative">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] md:w-[420px] md:h-[420px] radial-orange-glow rounded-full blur-3xl -z-10"></div>
-        
-        <div class="relative mb-6">
-          <div class="relative w-64 h-64 md:w-96 md:h-96 rounded-3xl overflow-hidden border-2 border-[#29323C] shadow-2xl glow-gold rotate-3 hover:rotate-0 transition-all duration-700 [animation:float_6s_ease-in-out_infinite]">
-            <img 
-              src={profile.profileImage || "/assets/img/foto-putra.jpeg"} 
-              alt={profile.name} 
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1118]/60 to-transparent"></div>
-          </div>
-          
-          <!-- Floating Badge: Keahlian Full-Stack -->
-          <div class="absolute bottom-4 -left-6 md:-left-8 bg-[#151C25]/95 backdrop-blur-sm border border-[#29323C] p-3 rounded-2xl shadow-xl transform -rotate-6 [animation:float_4s_ease-in-out_infinite_alternate] z-20">
-            <p class="text-[10px] font-bold text-[#737B86] uppercase tracking-widest mb-1 text-center italic">{lang === 'en' ? 'EXPERTISE' : 'KEAHLIAN'}</p>
-            <p class="text-xs md:text-sm font-black text-[#F5A623] bg-[#1B2530] px-2.5 py-1 rounded-lg border border-[#F5A623]/25">&lt;&gt; Full-Stack</p>
-          </div>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-2.5 md:w-96">
+        <!-- Social Icons -->
+        <div class="flex flex-wrap items-center gap-2.5">
           {Object.entries(profile.socialLinks || {}).filter(([_, url]) => url).map(([platform, url]) => {
             const iconMap: Record<string, string> = {
               'linkedin': 'fab fa-linkedin-in',
@@ -196,61 +174,132 @@ function getSkillIcon(name: string) {
                 href={url as string} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="group w-10 h-10 rounded-xl bg-[#151C25] border border-[#29323C] flex items-center justify-center hover:-translate-y-1 hover:border-[#F5A623] hover:text-[#F5A623] text-[#A1A1AA] transition-all duration-300"
+                class="w-10 h-10 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center hover:-translate-y-1 hover:border-cyan-500 hover:text-cyan-500 text-[var(--text-secondary)] transition-all duration-300"
                 aria-label={platform}
               >
-                <i class={`${iconMap[platform.toLowerCase()] || 'fas fa-link'} transition-colors duration-300 text-base`}></i>
+                <i class={`${iconMap[platform.toLowerCase()] || 'fas fa-link'} text-base`}></i>
               </a>
             );
           })}
         </div>
       </div>
+
+      <!-- Gambar Profil & Floating Cards (Kanan) -->
+      <div class="flex-1 w-full flex flex-col items-center md:items-end z-10 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] md:w-[420px] md:h-[420px] radial-cyan-glow rounded-full blur-3xl -z-10"></div>
+        
+        <div class="relative mb-4">
+          <div class="relative w-64 h-64 md:w-96 md:h-96 rounded-3xl overflow-hidden border-2 border-cyan-500/30 shadow-2xl glow-cyan transition-all duration-700 [animation:float_6s_ease-in-out_infinite]">
+            <img 
+              src={profile.profileImage || "/assets/img/foto-putra.jpeg"} 
+              alt={profile.name} 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050B14]/60 via-transparent to-transparent"></div>
+          </div>
+          
+          <!-- Floating Badge: Code Quality -->
+          <div class="absolute -bottom-4 -left-4 md:-left-8 bg-[var(--bg-card)]/95 backdrop-blur-md border border-cyan-500/30 px-4 py-3 rounded-2xl shadow-xl z-20 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-500 font-bold text-sm">
+              &lt;/&gt;
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-[var(--text-primary)] leading-tight">Clean Code</p>
+              <p class="text-[10px] text-[var(--text-muted)]">Scalable · Pixel Perfect</p>
+            </div>
+          </div>
+
+          <!-- Floating Stat: Projects -->
+          <div class="hidden sm:flex absolute top-6 -right-6 bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--border-subtle)] px-4 py-2.5 rounded-2xl shadow-xl z-20 flex-col items-center">
+            <span class="text-lg font-black text-cyan-500 leading-none">{projects.length}+</span>
+            <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-1">{t.statProjects}</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 3. TENTANG SAYA -->
-    <section id="about" class="py-20 md:py-28 bg-[#101820] border-t border-[#29323C] transition-colors">
+    <!-- 3. ABOUT ME & MY EXPERTISE (2-Column Bento) -->
+    <section id="about" class="py-20 md:py-24 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-10 text-gold-gradient inline-block">
-          {t.aboutTitle}
-        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Left Card: About Me & Education -->
+          <div class="lg:col-span-7 card-premium p-6 md:p-8">
+            <div class="flex items-center gap-2.5 mb-6">
+              <i class="fas fa-user text-cyan-500 text-lg"></i>
+              <h2 class="text-2xl font-extrabold text-[var(--text-primary)]">{t.aboutTitle}</h2>
+            </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- Teks Deskripsi Panjang -->
-          <div class="lg:col-span-7">
-            <div class="prose prose-invert max-w-none text-[#A1A1AA] leading-loose text-base md:text-lg mb-10">
+            <div class="prose prose-slate dark:prose-invert max-w-none text-[var(--text-secondary)] leading-relaxed text-sm md:text-base mb-8">
               {getField(profile, 'description').split('\\n').map((paragraph: string) => (
-                <p class="mb-4">{paragraph}</p>
+                <p class="mb-3">{paragraph}</p>
               ))}
+            </div>
+
+            <!-- Personal Info Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 pt-6 border-t border-[var(--border-subtle)]">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-cyan-500 text-sm">
+                  <i class="fas fa-id-card"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-bold">{lang === 'en' ? 'Name' : 'Nama'}</p>
+                  <p class="text-xs font-bold text-[var(--text-primary)]">{profile.name}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-cyan-500 text-sm">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-bold">{t.detailLoc}</p>
+                  <p class="text-xs font-bold text-[var(--text-primary)]">{getField(profile, 'location') || 'Indonesia'}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-cyan-500 text-sm">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-bold">Email</p>
+                  <p class="text-xs font-bold text-[var(--text-primary)] truncate">{profile.email}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-emerald-500 text-sm">
+                  <i class="fas fa-circle-check"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-bold">{lang === 'en' ? 'Availability' : 'Status'}</p>
+                  <p class="text-xs font-bold text-emerald-500">{lang === 'en' ? 'Open to Work' : 'Terbuka untuk Kerja'}</p>
+                </div>
+              </div>
             </div>
 
             <!-- Pendidikan Timeline -->
             {education.length > 0 && (
-              <div>
-                <h3 class="text-xl font-bold text-[#F5F5F5] mb-6 flex items-center gap-2">
-                  <i class="fas fa-graduation-cap text-[#F5A623]"></i>
+              <div class="pt-6 border-t border-[var(--border-subtle)]">
+                <h3 class="text-base font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">
+                  <i class="fas fa-graduation-cap text-cyan-500"></i>
                   {lang === 'en' ? 'Education' : 'Pendidikan'}
                 </h3>
-                <div class="space-y-4">
+                <div class="space-y-3">
                   {education.map((edu: any) => (
-                    <div class="card-premium flex items-start gap-4 p-5">
-                      <div class="w-14 h-14 shrink-0 bg-[#1B2530] border border-[#29323C] rounded-xl overflow-hidden flex items-center justify-center p-1.5">
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+                      <div class="w-12 h-12 shrink-0 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden flex items-center justify-center p-1.5">
                         <img 
-                          src={edu.logo || 'https://placehold.co/100x100/151C25/F5A623?text=Edu'} 
+                          src={edu.logo || 'https://placehold.co/100x100/0E182A/22D3EE?text=Edu'} 
                           alt={edu.institution}
                           class="w-full h-full object-contain"
                         />
                       </div>
                       <div>
-                        <h4 class="text-base font-bold text-[#F5F5F5] leading-tight mb-1">{getField(edu, 'institution')}</h4>
-                        <p class="text-sm font-semibold text-[#F5A623] mb-2">{getField(edu, 'degree')}</p>
-                        <p class="text-[11px] font-bold text-[#A1A1AA] mb-2 bg-[#1B2530] border border-[#29323C] inline-block px-2.5 py-1 rounded-lg">
+                        <h4 class="text-sm font-bold text-[var(--text-primary)] leading-tight mb-0.5">{getField(edu, 'institution')}</h4>
+                        <p class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-1.5">{getField(edu, 'degree')}</p>
+                        <span class="text-[10px] font-bold text-[var(--text-muted)] bg-[var(--bg-card)] border border-[var(--border-subtle)] inline-block px-2 py-0.5 rounded-md">
                           {edu.startYear} - {edu.endYear || (lang === 'en' ? 'Present' : 'Sekarang')}
-                        </p>
-                        {edu.description && (
-                          <p class="text-sm text-[#A1A1AA] leading-relaxed">
-                            {getField(edu, 'description')}
-                          </p>
-                        )}
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -259,179 +308,215 @@ function getSkillIcon(name: string) {
             )}
           </div>
 
-          <!-- Info & Statistik Detail -->
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            
-            <!-- Stats (2 kolom di mobile) -->
-            <div class="grid grid-cols-2 gap-4 sm:col-span-2 lg:col-span-1">
-              
-              <!-- Card 1: Projects -->
-              <a href="/projects" class="card-premium group relative overflow-hidden p-6 flex flex-col items-center justify-center text-center hover:-translate-y-1.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#1B2530] border border-[#29323C] flex items-center justify-center mb-4 text-[#F5A623] group-hover:scale-110 group-hover:border-[#F5A623]/50 transition-all duration-300">
-                  <i class="fas fa-layer-group text-xl"></i>
-                </div>
-                <span class="text-4xl font-black text-[#F5A623] mb-1">{projects.length}</span>
-                <span class="text-[10px] font-bold text-[#737B86] uppercase tracking-widest mb-3">{t.statProjects}</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B2530] border border-[#29323C] text-[10px] text-[#A1A1AA] font-bold group-hover:bg-[#F5A623] group-hover:text-[#0B1118] group-hover:border-[#F5A623] transition-colors duration-300">
-                  {lang === 'en' ? 'View More' : 'Lihat Selengkapnya'} <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </span>
-              </a>
+          <!-- Right Card: My Expertise & Skills -->
+          <div id="skills" class="lg:col-span-5 card-premium p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-6">
+                <i class="fas fa-code text-cyan-500 text-lg"></i>
+                <h2 class="text-2xl font-extrabold text-[var(--text-primary)]">{t.skillsTitle}</h2>
+              </div>
 
-              <!-- Card 2: Certificates -->
-              <a href="/certificates" class="card-premium group relative overflow-hidden p-6 flex flex-col items-center justify-center text-center hover:-translate-y-1.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#1B2530] border border-[#29323C] flex items-center justify-center mb-4 text-[#F5A623] group-hover:scale-110 group-hover:border-[#F5A623]/50 transition-all duration-300">
-                  <i class="fas fa-certificate text-xl"></i>
-                </div>
-                <span class="text-4xl font-black text-[#F5A623] mb-1">{certificates.length}</span>
-                <span class="text-[10px] font-bold text-[#737B86] uppercase tracking-widest mb-3">{t.statCerts}</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B2530] border border-[#29323C] text-[10px] text-[#A1A1AA] font-bold group-hover:bg-[#F5A623] group-hover:text-[#0B1118] group-hover:border-[#F5A623] transition-colors duration-300">
-                  {lang === 'en' ? 'View More' : 'Lihat Selengkapnya'} <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </span>
-              </a>
-
-              <!-- Card 3: Publications -->
-              <a href="/publications" class="card-premium group relative overflow-hidden p-6 flex flex-col items-center justify-center text-center hover:-translate-y-1.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#1B2530] border border-[#29323C] flex items-center justify-center mb-4 text-[#F5A623] group-hover:scale-110 group-hover:border-[#F5A623]/50 transition-all duration-300">
-                  <i class="fas fa-book-open text-xl"></i>
-                </div>
-                <span class="text-4xl font-black text-[#F5A623] mb-1">{publications.length}</span>
-                <span class="text-[10px] font-bold text-[#737B86] uppercase tracking-widest mb-3">{t.statPubs}</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B2530] border border-[#29323C] text-[10px] text-[#A1A1AA] font-bold group-hover:bg-[#F5A623] group-hover:text-[#0B1118] group-hover:border-[#F5A623] transition-colors duration-300">
-                  {lang === 'en' ? 'View More' : 'Lihat Selengkapnya'} <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </span>
-              </a>
-
-              <!-- Card 4: Blogs -->
-              <a href="/blog" class="card-premium group relative overflow-hidden p-6 flex flex-col items-center justify-center text-center hover:-translate-y-1.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#1B2530] border border-[#29323C] flex items-center justify-center mb-4 text-[#F5A623] group-hover:scale-110 group-hover:border-[#F5A623]/50 transition-all duration-300">
-                  <i class="fas fa-pen-nib text-xl"></i>
-                </div>
-                <span class="text-4xl font-black text-[#F5A623] mb-1">{blogs.length}</span>
-                <span class="text-[10px] font-bold text-[#737B86] uppercase tracking-widest mb-3">{lang === 'en' ? 'Blog / Articles' : 'Artikel / Tulisan'}</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B2530] border border-[#29323C] text-[10px] text-[#A1A1AA] font-bold group-hover:bg-[#F5A623] group-hover:text-[#0B1118] group-hover:border-[#F5A623] transition-colors duration-300">
-                  {lang === 'en' ? 'View More' : 'Lihat Selengkapnya'} <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </span>
-              </a>
-
+              <div class="space-y-6">
+                {skills.map((category: any) => (
+                  <div>
+                    <h3 class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3">
+                      {getField(category, 'category')}
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                      {category.items?.map((item: string) => (
+                        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-cyan-500/60 transition-colors group">
+                          <i class={`${getSkillIcon(item)} text-base text-[var(--text-secondary)] group-hover:text-cyan-500 transition-colors`}></i>
+                          <span class="text-xs font-semibold text-[var(--text-primary)]">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            
+
+            <!-- By The Numbers Mini Grid -->
+            <div class="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-[var(--border-subtle)]">
+              <a href="/projects" class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-cyan-500/60 transition-all text-center group">
+                <span class="text-2xl font-black text-cyan-500 block">{projects.length}+</span>
+                <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">{t.statProjects}</span>
+              </a>
+              <a href="/certificates" class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-cyan-500/60 transition-all text-center group">
+                <span class="text-2xl font-black text-cyan-500 block">{certificates.length}+</span>
+                <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">{t.statCerts}</span>
+              </a>
+              <a href="/publications" class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-cyan-500/60 transition-all text-center group">
+                <span class="text-2xl font-black text-cyan-500 block">{publications.length}</span>
+                <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">{t.statPubs}</span>
+              </a>
+              <a href="/blog" class="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-cyan-500/60 transition-all text-center group">
+                <span class="text-2xl font-black text-cyan-500 block">{blogs.length}</span>
+                <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">{lang === 'en' ? 'Articles' : 'Artikel'}</span>
+              </a>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- 4. KETERAMPILAN & ALAT (Infinite Marquee) -->
-    <section id="skills" class="py-20 md:py-28 bg-[#0B1118] border-t border-[#29323C] transition-colors overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div class="flex justify-center text-center">
-          <h2 class="text-3xl md:text-4xl font-extrabold text-gold-gradient inline-block">
-            {t.skillsTitle}
-          </h2>
-        </div>
-      </div>
-      
-      <div class="relative flex overflow-x-hidden group">
-        <!-- Marquee Track 1 -->
-        <div class="py-4 animate-marquee whitespace-nowrap flex items-center gap-10 px-6">
-          {skills.flatMap((c: any) => c.items).map((item: string) => (
-            <div class="flex flex-col items-center justify-center min-w-[96px] gap-3 opacity-75 hover:opacity-100 hover:-translate-y-2 transition-all cursor-default group/icon">
-              <i class={`${getSkillIcon(item)} text-5xl text-[#A1A1AA] group-hover/icon:text-[#F5A623] transition-colors drop-shadow-sm`}></i>
-              <span class="text-xs font-bold text-[#737B86] group-hover/icon:text-[#F5F5F5] transition-colors">{item}</span>
-            </div>
-          ))}
-        </div>
-        <!-- Marquee Track 2 (Duplicate for infinite scroll) -->
-        <div class="absolute top-0 py-4 animate-marquee2 whitespace-nowrap flex items-center gap-10 px-6">
-          {skills.flatMap((c: any) => c.items).map((item: string) => (
-            <div class="flex flex-col items-center justify-center min-w-[96px] gap-3 opacity-75 hover:opacity-100 hover:-translate-y-2 transition-all cursor-default group/icon">
-              <i class={`${getSkillIcon(item)} text-5xl text-[#A1A1AA] group-hover/icon:text-[#F5A623] transition-colors drop-shadow-sm`}></i>
-              <span class="text-xs font-bold text-[#737B86] group-hover/icon:text-[#F5F5F5] transition-colors">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. KONTAK & FOOTER -->
-    <section id="contact" class="py-20 md:py-28 bg-[#101820] border-t border-[#29323C] transition-colors">
+    <!-- 4. SELECTED WORK (Featured Projects) -->
+    <section class="py-20 md:py-24 bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto mb-8 relative">
-          <!-- Glow effect behind form -->
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-2xl radial-orange-glow rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2">
+              <i class="fas fa-layer-group"></i>
+              <span>{lang === 'en' ? 'Portfolio' : 'Portofolio'}</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)]">
+              {lang === 'en' ? 'Selected Work' : 'Karya Pilihan'}
+            </h2>
+          </div>
+          <a href="/projects" class="text-sm font-bold text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+            {lang === 'en' ? 'View All Projects' : 'Lihat Semua Proyek'}
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
 
-          <!-- Informasi Kontak -->
-          <div class="flex flex-col items-center justify-center text-center mb-10 relative z-10">
-            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-gold-gradient inline-block">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {projects.slice(0, 3).map((item: any) => (
+            <article class="card-premium overflow-hidden hover:-translate-y-1 flex flex-col justify-between group">
+              <div class="h-44 overflow-hidden relative border-b border-[var(--border-subtle)]">
+                <img
+                  src={item.image}
+                  alt={getField(item, 'title')}
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror={`this.onerror=null;this.src='${item.fallbackImg || "https://placehold.co/600x400/0E182A/22D3EE?text=Project"}';`}
+                />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-[var(--text-primary)] mb-2 group-hover:text-cyan-500 transition-colors">
+                    {getField(item, 'title')}
+                  </h3>
+                  <p class="text-[var(--text-secondary)] text-xs leading-relaxed mb-4 line-clamp-3">
+                    {getField(item, 'description')}
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-subtle)]">
+                  {item.tags?.slice(0, 4).map((tag: string) => (
+                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONTAK -->
+    <section id="contact" class="py-20 md:py-24 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] transition-colors">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left: Contact Info -->
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+              <i class="fas fa-paper-plane"></i>
+              <span>{lang === 'en' ? 'Get In Touch' : 'Hubungi Saya'}</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)] mb-4">
               {t.collabTitle}
             </h2>
-
-            <p class="text-[#A1A1AA] text-sm md:text-base leading-relaxed mb-4 max-w-2xl">
+            <p class="text-[var(--text-secondary)] text-sm md:text-base leading-relaxed mb-8">
               {t.collabSub}
             </p>
+
+            <div class="space-y-4">
+              <div class="card-premium p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Email</p>
+                  <a href={`mailto:${profile.email}`} class="text-sm font-bold text-[var(--text-primary)] hover:text-cyan-500 transition-colors truncate block">{profile.email}</a>
+                </div>
+              </div>
+              <div class="card-premium p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">{t.detailLoc}</p>
+                  <p class="text-sm font-bold text-[var(--text-primary)]">{getField(profile, 'location') || 'Medan, Indonesia'}</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Form Kontak -->
-          <form 
-            action="https://formspree.io/f/mdenyzdq" 
-            method="POST"
-            class="card-premium relative z-10 overflow-hidden p-6 md:p-8 shadow-2xl"
-          >
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-              <div>
-                <label class="block text-xs font-bold text-[#A1A1AA] mb-2 pl-1">{t.formName} *</label>
+          <!-- Right: Form Kontak -->
+          <div class="lg:col-span-7">
+            <form 
+              action="https://formspree.io/f/mdenyzdq" 
+              method="POST"
+              class="card-premium p-6 md:p-8 shadow-xl"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label class="block text-xs font-bold text-[var(--text-secondary)] mb-2 pl-1">{t.formName} *</label>
+                  <input 
+                    type="text" 
+                    name="name"
+                    required
+                    placeholder={t.formNamePlaceholder}
+                    class="input-premium w-full px-4 py-3.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[var(--text-secondary)] mb-2 pl-1">{t.formEmail} *</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    required
+                    placeholder={t.formEmailPlaceholder}
+                    class="input-premium w-full px-4 py-3.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-5">
+                <label class="block text-xs font-bold text-[var(--text-secondary)] mb-2 pl-1">{t.formSubject} *</label>
                 <input 
                   type="text" 
-                  name="name"
+                  name="subject"
                   required
-                  placeholder={t.formNamePlaceholder}
-                  class="input-premium w-full px-5 py-4 text-sm"
+                  placeholder={t.formSubjectPlaceholder}
+                  class="input-premium w-full px-4 py-3.5 text-sm"
                 />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-[#A1A1AA] mb-2 pl-1">{t.formEmail} *</label>
-                <input 
-                  type="email" 
-                  name="email"
+
+              <div class="mb-6">
+                <label class="block text-xs font-bold text-[var(--text-secondary)] mb-2 pl-1">{t.formMessage} *</label>
+                <textarea 
+                  name="message"
+                  rows="4"
                   required
-                  placeholder={t.formEmailPlaceholder}
-                  class="input-premium w-full px-5 py-4 text-sm"
-                />
+                  placeholder={t.formMessagePlaceholder}
+                  class="input-premium w-full px-4 py-3.5 text-sm resize-none"
+                ></textarea>
               </div>
-            </div>
 
-            <div class="mb-5">
-              <label class="block text-xs font-bold text-[#A1A1AA] mb-2 pl-1">{t.formSubject} *</label>
-              <input 
-                type="text" 
-                name="subject"
-                required
-                placeholder={t.formSubjectPlaceholder}
-                class="input-premium w-full px-5 py-4 text-sm"
-              />
-            </div>
-
-            <div class="mb-6">
-              <label class="block text-xs font-bold text-[#A1A1AA] mb-2 pl-1">{t.formMessage} *</label>
-              <textarea 
-                name="message"
-                rows="5"
-                required
-                placeholder={t.formMessagePlaceholder}
-                class="input-premium w-full px-5 py-4 text-sm resize-none"
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn-gold w-full relative overflow-hidden group inline-flex items-center justify-center py-4 text-sm cursor-pointer">
-              <span class="relative z-10 flex items-center gap-2">
-                <i class="fas fa-paper-plane group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"></i>
+              <button type="submit" class="btn-cyan w-full inline-flex items-center justify-center py-4 text-sm cursor-pointer gap-2">
+                <i class="fas fa-paper-plane"></i>
                 {t.formSubmit}
-              </span>
-            </button>
+              </button>
 
-            <p class="text-[11px] text-[#737B86] text-center mt-3">
-              {t.formSuccessInfo}
-            </p>
-          </form>
+              <p class="text-[11px] text-[var(--text-muted)] text-center mt-3">
+                {t.formSuccessInfo}
+              </p>
+            </form>
+          </div>
+
         </div>
       </div>
     </section>

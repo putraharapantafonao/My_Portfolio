@@ -24,7 +24,7 @@ const t = {
     navSkills: "Keterampilan",
     navProjects: "Proyek",
     navPublications: "Publikasi",
-    navCertificates: "Sertifikat",
+    navCertificates: "Licenses & certifications",
     navBlog: "Blog",
     navContact: "Kontak",
     downloadCV: "Unduh CV"
@@ -35,7 +35,7 @@ const t = {
     navSkills: "Skills",
     navProjects: "Projects",
     navPublications: "Publications",
-    navCertificates: "Certificates",
+    navCertificates: "Licenses & certifications",
     navBlog: "Blog",
     navContact: "Contact",
     downloadCV: "Download CV"
@@ -104,61 +104,61 @@ const pageTitle = title ? `${title} | ${profile.name}` : defaultTitle;
     </script>
   </head>
 
-  <body class="bg-[#0B1118] text-[#F5F5F5] transition-colors duration-300 selection:bg-[#F5A623] selection:text-[#0B1118] flex flex-col min-h-screen">
+  <body class="bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 selection:bg-cyan-500 selection:text-white flex flex-col min-h-screen">
 
     <!-- 1. NAVBAR -->
-    <nav class="fixed top-0 left-0 w-full h-16 z-50 bg-[#0B1118]/85 backdrop-blur-md border-b border-[#29323C] flex items-center transition-colors">
+    <nav class="fixed top-0 left-0 w-full h-16 z-50 bg-white/85 dark:bg-[#050B14]/85 backdrop-blur-md border-b border-[var(--border-subtle)] flex items-center transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between">
-        <a href="/" class="text-xl font-extrabold tracking-tight flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center text-[#0B1118] text-sm font-black shadow-md shadow-[#F5A623]/20">
-            {profile.name.charAt(0)}
+        <a href="/" class="text-xl font-extrabold tracking-tight flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-cyan-gradient flex items-center justify-center text-white dark:text-[#050B14] text-sm font-black shadow-md shadow-cyan-500/20">
+            {profile.name.split(' ').slice(0, 2).map((n: string) => n.charAt(0)).join('')}
           </span>
-          <span class="text-gold-gradient">{profile.name.split(' ')[0]}</span>
+          <span class="text-cyan-gradient">{profile.name.split(' ')[0]}</span>
         </a>
 
         <!-- Desktop Menu -->
         <div class="hidden md:flex items-center gap-6">
-          <a href="/" class={`text-sm font-semibold transition-colors ${activePage === 'home' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navHome}</a>
-          <a href="/#about" class={`text-sm font-semibold transition-colors ${activePage === 'about' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navAbout}</a>
-          <a href="/#skills" class={`text-sm font-semibold transition-colors ${activePage === 'skills' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navSkills}</a>
-          <a href="/projects" class={`text-sm font-semibold transition-colors ${activePage === 'projects' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navProjects}</a>
-          <a href="/publications" class={`text-sm font-semibold transition-colors ${activePage === 'publications' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navPublications}</a>
-          <a href="/certificates" class={`text-sm font-semibold transition-colors ${activePage === 'certificates' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navCertificates}</a>
-          <a href="/blog" class={`text-sm font-semibold transition-colors ${activePage === 'blog' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navBlog}</a>
-          <a href="/#contact" class={`text-sm font-semibold transition-colors ${activePage === 'contact' ? 'text-[#F5A623]' : 'text-[#A1A1AA] hover:text-[#F5A623]'}`}>{t.navContact}</a>
+          <a href="/" class={`text-sm font-semibold transition-colors ${activePage === 'home' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navHome}</a>
+          <a href="/#about" class={`text-sm font-semibold transition-colors ${activePage === 'about' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navAbout}</a>
+          <a href="/#skills" class={`text-sm font-semibold transition-colors ${activePage === 'skills' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navSkills}</a>
+          <a href="/projects" class={`text-sm font-semibold transition-colors ${activePage === 'projects' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navProjects}</a>
+          <a href="/publications" class={`text-sm font-semibold transition-colors ${activePage === 'publications' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navPublications}</a>
+          <a href="/certificates" class={`text-sm font-semibold transition-colors ${activePage === 'certificates' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navCertificates}</a>
+          <a href="/blog" class={`text-sm font-semibold transition-colors ${activePage === 'blog' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navBlog}</a>
+          <a href="/#contact" class={`text-sm font-semibold transition-colors ${activePage === 'contact' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400'}`}>{t.navContact}</a>
         </div>
 
         <div class="hidden md:flex items-center gap-3">
           <!-- Light/Dark Toggler -->
-          <button id="theme-toggle" class="w-10 h-10 rounded-xl border border-[#29323C] bg-[#151C25] text-[#A1A1AA] flex items-center justify-center cursor-pointer hover:text-[#F5A623] hover:border-[#F5A623]/60 transition-all" aria-label="Toggle Theme">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] flex items-center justify-center cursor-pointer hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-500/60 transition-all" aria-label="Toggle Theme">
             <i class="fas fa-sun hidden dark:inline-block"></i>
             <i class="fas fa-moon inline-block dark:hidden"></i>
           </button>
 
           <!-- Language Toggler -->
-          <button id="lang-toggle" class="flex items-center gap-1.5 px-3.5 h-10 rounded-xl border border-[#29323C] bg-[#151C25] text-[#A1A1AA] text-xs font-bold cursor-pointer hover:text-[#F5A623] hover:border-[#F5A623]/60 transition-all" aria-label="Switch Language">
-            <i class="fas fa-globe text-[11px] text-[#737B86]"></i>
+          <button id="lang-toggle" class="flex items-center gap-1.5 px-3.5 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] text-xs font-bold cursor-pointer hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-500/60 transition-all" aria-label="Switch Language">
+            <i class="fas fa-globe text-[11px] text-[var(--text-muted)]"></i>
             <span>{lang === 'en' ? 'EN' : 'ID'}</span>
           </button>
           
-          <a href={profile.resumeUrl} target="_blank" class="btn-gold flex items-center justify-center px-4 h-10 text-xs">
+          <a href={profile.resumeUrl} target="_blank" class="btn-cyan flex items-center justify-center px-4 h-10 text-xs">
             {t.downloadCV}
           </a>
         </div>
 
         <!-- Mobile controls -->
         <div class="flex items-center gap-2 md:hidden">
-          <button id="theme-toggle-mobile" class="w-9 h-9 rounded-lg border border-[#29323C] bg-[#151C25] text-[#A1A1AA] flex items-center justify-center" aria-label="Toggle Theme">
+          <button id="theme-toggle-mobile" class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] flex items-center justify-center" aria-label="Toggle Theme">
             <i class="fas fa-sun hidden dark:inline-block"></i>
             <i class="fas fa-moon inline-block dark:hidden"></i>
           </button>
 
-          <button id="lang-toggle-mobile" class="flex items-center gap-1 px-2.5 h-9 rounded-lg border border-[#29323C] bg-[#151C25] text-[#A1A1AA] text-xs font-bold" aria-label="Switch Language">
-            <i class="fas fa-globe text-[10px] text-[#737B86]"></i>
+          <button id="lang-toggle-mobile" class="flex items-center gap-1 px-2.5 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] text-xs font-bold" aria-label="Switch Language">
+            <i class="fas fa-globe text-[10px] text-[var(--text-muted)]"></i>
             <span>{lang === 'en' ? 'EN' : 'ID'}</span>
           </button>
           
-          <button id="menu-btn" class="text-[#F5F5F5] w-8 h-8 flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
+          <button id="menu-btn" class="text-[var(--text-primary)] w-8 h-8 flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -167,16 +167,16 @@ const pageTitle = title ? `${title} | ${profile.name}` : defaultTitle;
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-[#101820] border-b border-[#29323C] px-6 py-5 flex-col gap-4 shadow-2xl z-40 transition-all duration-300">
-        <a href="/" class={`text-sm font-semibold ${activePage === 'home' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navHome}</a>
-        <a href="/#about" class={`text-sm font-semibold ${activePage === 'about' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navAbout}</a>
-        <a href="/#skills" class={`text-sm font-semibold ${activePage === 'skills' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navSkills}</a>
-        <a href="/projects" class={`text-sm font-semibold ${activePage === 'projects' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navProjects}</a>
-        <a href="/publications" class={`text-sm font-semibold ${activePage === 'publications' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navPublications}</a>
-        <a href="/certificates" class={`text-sm font-semibold ${activePage === 'certificates' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navCertificates}</a>
-        <a href="/blog" class={`text-sm font-semibold ${activePage === 'blog' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navBlog}</a>
-        <a href="/#contact" class={`text-sm font-semibold ${activePage === 'contact' ? 'text-[#F5A623]' : 'text-[#A1A1AA]'}`}>{t.navContact}</a>
-        <a href={profile.resumeUrl} target="_blank" class="btn-gold flex items-center justify-center p-3 text-sm text-center">
+      <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)] px-6 py-5 flex-col gap-4 shadow-2xl z-40 transition-all duration-300">
+        <a href="/" class={`text-sm font-semibold ${activePage === 'home' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navHome}</a>
+        <a href="/#about" class={`text-sm font-semibold ${activePage === 'about' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navAbout}</a>
+        <a href="/#skills" class={`text-sm font-semibold ${activePage === 'skills' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navSkills}</a>
+        <a href="/projects" class={`text-sm font-semibold ${activePage === 'projects' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navProjects}</a>
+        <a href="/publications" class={`text-sm font-semibold ${activePage === 'publications' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navPublications}</a>
+        <a href="/certificates" class={`text-sm font-semibold ${activePage === 'certificates' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navCertificates}</a>
+        <a href="/blog" class={`text-sm font-semibold ${activePage === 'blog' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navBlog}</a>
+        <a href="/#contact" class={`text-sm font-semibold ${activePage === 'contact' ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--text-secondary)]'}`}>{t.navContact}</a>
+        <a href={profile.resumeUrl} target="_blank" class="btn-cyan flex items-center justify-center p-3 text-sm text-center">
           {t.downloadCV}
         </a>
       </div>
@@ -187,60 +187,60 @@ const pageTitle = title ? `${title} | ${profile.name}` : defaultTitle;
     </main>
 
     <!-- Footer Bawah -->
-    <footer class="bg-[#101820] pt-16 pb-8 border-t border-[#29323C] transition-colors">
+    <footer class="bg-[var(--bg-secondary)] pt-16 pb-8 border-t border-[var(--border-subtle)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           
           <!-- Column 1: Brand & Bio -->
           <div class="md:col-span-2">
             <a href="/" class="text-2xl font-extrabold tracking-tight mb-4 inline-flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center text-[#0B1118] text-sm font-black">
-                {profile.name.charAt(0)}
+              <span class="w-8 h-8 rounded-lg bg-cyan-gradient flex items-center justify-center text-white dark:text-[#050B14] text-sm font-black">
+                {profile.name.split(' ').slice(0, 2).map((n: string) => n.charAt(0)).join('')}
               </span>
-              <span class="text-gold-gradient">{profile.name}</span>
+              <span class="text-cyan-gradient">{profile.name}</span>
             </a>
-            <p class="text-[#A1A1AA] text-sm leading-relaxed max-w-sm mb-6">
+            <p class="text-[var(--text-secondary)] text-sm leading-relaxed max-w-sm mb-6">
               {getField(profile, 'description')}
             </p>
             <!-- Social Icons -->
             <div class="flex flex-wrap items-center gap-3">
               {profile.socialLinks?.linkedin && (
-                <a href={profile.socialLinks.linkedin} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.linkedin} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-linkedin-in text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.github && (
-                <a href={profile.socialLinks.github} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.github} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-github text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.dicoding && (
-                <a href={profile.socialLinks.dicoding} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.dicoding} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-goodreads-g text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.instagram && (
-                <a href={profile.socialLinks.instagram} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.instagram} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-instagram text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.threads && (
-                <a href={profile.socialLinks.threads} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.threads} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-threads text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.twitter && (
-                <a href={profile.socialLinks.twitter} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.twitter} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-x-twitter text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.youtube && (
-                <a href={profile.socialLinks.youtube} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.youtube} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-youtube text-sm"></i>
                 </a>
               )}
               {profile.socialLinks?.tiktok && (
-                <a href={profile.socialLinks.tiktok} target="_blank" class="w-9 h-9 rounded-full bg-[#151C25] border border-[#29323C] flex items-center justify-center text-[#A1A1AA] hover:border-[#F5A623] hover:text-[#F5A623] transition-all">
+                <a href={profile.socialLinks.tiktok} target="_blank" class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:border-cyan-500 hover:text-cyan-500 transition-all">
                   <i class="fab fa-tiktok text-sm"></i>
                 </a>
               )}
@@ -249,34 +249,34 @@ const pageTitle = title ? `${title} | ${profile.name}` : defaultTitle;
 
           <!-- Column 2: Quick Links -->
           <div>
-            <h4 class="text-sm font-bold text-[#F5F5F5] mb-5 uppercase tracking-wider">{lang === 'en' ? 'Quick Links' : 'Tautan Cepat'}</h4>
+            <h4 class="text-sm font-bold text-[var(--text-primary)] mb-5 uppercase tracking-wider">{lang === 'en' ? 'Quick Links' : 'Tautan Cepat'}</h4>
             <ul class="space-y-3">
-              <li><a href="/#about" class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors">{t.navAbout}</a></li>
-              <li><a href="/projects" class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors">{t.navProjects}</a></li>
-              <li><a href="/publications" class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors">{t.navPublications}</a></li>
-              <li><a href="/certificates" class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors">{t.navCertificates}</a></li>
-              <li><a href="/blog" class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors">{t.navBlog}</a></li>
+              <li><a href="/#about" class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors">{t.navAbout}</a></li>
+              <li><a href="/projects" class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors">{t.navProjects}</a></li>
+              <li><a href="/publications" class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors">{t.navPublications}</a></li>
+              <li><a href="/certificates" class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors">{t.navCertificates}</a></li>
+              <li><a href="/blog" class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors">{t.navBlog}</a></li>
             </ul>
           </div>
 
           <!-- Column 3: Contact Info -->
           <div>
-            <h4 class="text-sm font-bold text-[#F5F5F5] mb-5 uppercase tracking-wider">{t.navContact}</h4>
+            <h4 class="text-sm font-bold text-[var(--text-primary)] mb-5 uppercase tracking-wider">{t.navContact}</h4>
             <ul class="space-y-4">
               <li class="flex items-start gap-3">
-                <i class="fas fa-envelope text-[#F5A623] mt-1"></i>
-                <a href={`mailto:${profile.email}`} class="text-[#A1A1AA] hover:text-[#F5A623] text-sm transition-colors break-all">
+                <i class="fas fa-envelope text-cyan-500 mt-1"></i>
+                <a href={`mailto:${profile.email}`} class="text-[var(--text-secondary)] hover:text-cyan-500 text-sm transition-colors break-all">
                   {profile.email}
                 </a>
               </li>
               <li class="flex items-start gap-3">
-                <i class="fas fa-map-marker-alt text-[#F5A623] mt-1"></i>
-                <span class="text-[#A1A1AA] text-sm">
+                <i class="fas fa-map-marker-alt text-cyan-500 mt-1"></i>
+                <span class="text-[var(--text-secondary)] text-sm">
                   {getField(profile, 'location') || 'Medan, Indonesia'}
                 </span>
               </li>
               <li>
-                <a href={profile.resumeUrl} target="_blank" class="btn-gold inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-2 text-xs">
+                <a href={profile.resumeUrl} target="_blank" class="btn-cyan inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-2 text-xs">
                   <i class="fas fa-download"></i>
                   {t.downloadCV}
                 </a>
@@ -287,11 +287,11 @@ const pageTitle = title ? `${title} | ${profile.name}` : defaultTitle;
         </div>
 
         <!-- Bottom Copyright Area -->
-        <div class="pt-8 border-t border-[#29323C] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <p class="text-[#737B86] text-xs font-medium">
-            &copy; {new Date().getFullYear()} <span class="font-bold text-[#F5F5F5]">{profile.name}</span>. All rights reserved.
+        <div class="pt-8 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p class="text-[var(--text-muted)] text-xs font-medium">
+            &copy; {new Date().getFullYear()} <span class="font-bold text-[var(--text-primary)]">{profile.name}</span>. All rights reserved.
           </p>
-          <a href="/admin" class="text-[#737B86] hover:text-[#F5A623] font-semibold transition-colors text-xs flex items-center gap-1.5">
+          <a href="/admin" class="text-[var(--text-muted)] hover:text-cyan-500 font-semibold transition-colors text-xs flex items-center gap-1.5">
             <i class="fas fa-lock"></i> Admin Panel
           </a>
         </div>

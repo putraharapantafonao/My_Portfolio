@@ -15,13 +15,13 @@ function getField(item: any, field: string) {
 
 const t = {
   id: {
-    certTitle: "Sertifikat & Kredensial",
+    certTitle: "Licenses & certifications",
     certSub: "Kumpulan sertifikat, lisensi kompetensi, dan penghargaan yang saya miliki.",
     verified: "Terverifikasi",
     viewCred: "Lihat Kredensial",
   },
   en: {
-    certTitle: "Certificates & Credentials",
+    certTitle: "Licenses & certifications",
     certSub: "A collection of certificates, competency licenses, and awards I have acquired.",
     verified: "Verified",
     viewCred: "View Credential",
@@ -46,13 +46,13 @@ function formatDate(dateStr: string) {
 ---
 
 <Layout title={t.certTitle} activePage="certificates">
-    <section id="certificates" class="py-20 md:py-28 bg-[#0B1118] transition-colors">
+    <section id="certificates" class="py-20 md:py-28 bg-[var(--bg-primary)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <h1 class="text-3xl md:text-4xl font-extrabold mb-4 text-gold-gradient inline-block">
+          <h1 class="text-3xl md:text-4xl font-extrabold mb-4 text-cyan-gradient inline-block">
             {t.certTitle}
           </h1>
-          <p class="text-[#A1A1AA] text-sm max-w-xl leading-relaxed">
+          <p class="text-[var(--text-secondary)] text-sm max-w-xl leading-relaxed">
             {t.certSub}
           </p>
         </div>

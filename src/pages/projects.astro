@@ -45,14 +45,14 @@ function formatDate(dateStr: string) {
 ---
 
 <Layout title={t.projectsTitle} activePage="projects">
-    <section id="projects" class="py-20 md:py-28 bg-[#0B1118] transition-colors">
+    <section id="projects" class="py-20 md:py-28 bg-[var(--bg-primary)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <h1 class="text-3xl md:text-4xl font-extrabold text-gold-gradient inline-block">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-cyan-gradient inline-block">
               {t.projectsTitle}
             </h1>
-            <p class="text-[#A1A1AA] text-sm mt-3 max-w-xl leading-relaxed">
+            <p class="text-[var(--text-secondary)] text-sm mt-3 max-w-xl leading-relaxed">
               {t.projectsSub}
             </p>
           </div>
@@ -61,49 +61,49 @@ function formatDate(dateStr: string) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           {sortedProjects.map((item: any) => (
             <article class="card-premium overflow-hidden hover:-translate-y-1 flex flex-col justify-between group">
-              <div class="h-48 overflow-hidden relative border-b border-[#29323C]">
+              <div class="h-48 overflow-hidden relative border-b border-[var(--border-subtle)]">
                 <img
                   src={item.image}
                   alt={`Tampilan proyek ${getField(item, 'title')}`}
                   loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror={`this.onerror=null;this.src='${item.fallbackImg || "https://placehold.co/600x400/151C25/F5A623?text=Project"}';`}
+                  onerror={`this.onerror=null;this.src='${item.fallbackImg || "https://placehold.co/600x400/0E182A/22D3EE?text=Project"}';`}
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0B1118]/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050B14]/60 to-transparent"></div>
               </div>
 
               <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   {item.date && (
-                    <div class="text-[11px] text-[#737B86] font-semibold mb-2 flex items-center gap-1.5">
-                      <i class="fas fa-calendar-alt text-[#F5A623]"></i>
+                    <div class="text-[11px] text-[var(--text-muted)] font-semibold mb-2 flex items-center gap-1.5">
+                      <i class="fas fa-calendar-alt text-cyan-500"></i>
                       {formatDate(item.date)}
                     </div>
                   )}
-                  <h3 class="text-base font-bold text-[#F5F5F5] mb-2 leading-snug group-hover:text-[#F5A623] transition-colors">
+                  <h3 class="text-base font-bold text-[var(--text-primary)] mb-2 leading-snug group-hover:text-cyan-500 transition-colors">
                     {getField(item, 'title')}
                   </h3>
 
-                  <p class="text-[#A1A1AA] text-xs leading-relaxed mb-4 line-clamp-4">
+                  <p class="text-[var(--text-secondary)] text-xs leading-relaxed mb-4 line-clamp-4">
                     {getField(item, 'description')}
                   </p>
 
                   <div class="flex flex-wrap gap-1.5 mb-6">
                     {item.tags?.map((tag: string) => (
-                      <span class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-[#1B2530] border border-[#29323C] text-[#A1A1AA]">
+                      <span class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div class="pt-4 border-t border-[#29323C] flex gap-2">
+                <div class="pt-4 border-t border-[var(--border-subtle)] flex gap-2">
                   {item.link && item.link !== "#" ? (
                     <a
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-outline-gold flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 text-xs"
+                      class="btn-outline-cyan flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 text-xs"
                     >
                       <i class="fab fa-github"></i>
                       {lang === 'en' ? 'Code' : 'Kode'}
@@ -114,14 +114,14 @@ function formatDate(dateStr: string) {
                       href={item.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-gold flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 text-xs"
+                      class="btn-cyan flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 text-xs"
                     >
                       <i class="fas fa-external-link-alt"></i>
                       Demo
                     </a>
                   ) : null}
                   {(!item.link || item.link === "#") && (!item.demoUrl || item.demoUrl === "#") ? (
-                    <span class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#101820] border border-[#29323C] text-[#737B86] text-xs font-bold cursor-not-allowed">
+                    <span class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-muted)] text-xs font-bold cursor-not-allowed">
                       <i class="fas fa-clock"></i>
                       {t.notPublished}
                     </span>

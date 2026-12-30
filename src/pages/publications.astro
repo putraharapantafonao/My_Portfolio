@@ -42,13 +42,13 @@ function formatDate(dateStr: string) {
 ---
 
 <Layout title={t.pubTitle} activePage="publications">
-    <section id="publications" class="py-20 md:py-28 bg-[#0B1118] transition-colors">
+    <section id="publications" class="py-20 md:py-28 bg-[var(--bg-primary)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <h1 class="text-3xl md:text-4xl font-extrabold mb-4 text-gold-gradient inline-block">
+          <h1 class="text-3xl md:text-4xl font-extrabold mb-4 text-cyan-gradient inline-block">
             {t.pubTitle}
           </h1>
-          <p class="text-[#A1A1AA] text-sm max-w-xl leading-relaxed">
+          <p class="text-[var(--text-secondary)] text-sm max-w-xl leading-relaxed">
             {t.pubSub}
           </p>
         </div>
@@ -56,7 +56,7 @@ function formatDate(dateStr: string) {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {sortedPublications.map((pub: any) => (
             <article class="card-premium overflow-hidden hover:-translate-y-1 flex flex-col justify-between group">
-              <div class="h-48 overflow-hidden relative border-b border-[#29323C]">
+              <div class="h-48 overflow-hidden relative border-b border-[var(--border-subtle)]">
                 {pub.image ? (
                   <img
                     src={pub.image}
