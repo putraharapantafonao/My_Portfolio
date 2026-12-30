@@ -2,12 +2,153 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-/* Smooth theme transitions for background, text, and border colors */
-html, body {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+:root {
+  --bg-primary: #0B1118;
+  --bg-secondary: #101820;
+  --bg-card: #151C25;
+  --bg-elevated: #1B2530;
+  --accent-primary: #F5A623;
+  --accent-secondary: #D99A3D;
+  --accent-orange: #E87924;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #737B86;
+  --border-subtle: #29323C;
 }
 
-/* Optional selector transitions for elements */
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
 .theme-transition {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Premium Gold & Orange Gradients */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F5A623, #E87924);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F5A623 0%, #D99A3D 50%, #E87924 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Glows */
+.glow-gold {
+  box-shadow: 0 0 24px rgba(245, 166, 35, 0.2);
+}
+
+.glow-gold-sm {
+  box-shadow: 0 4px 16px rgba(245, 166, 35, 0.15);
+}
+
+.radial-orange-glow {
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.14) 0%, rgba(232, 121, 36, 0.05) 45%, transparent 70%);
+}
+
+/* Premium Card Surface */
+.card-premium {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-premium:hover {
+  border-color: rgba(245, 166, 35, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 20px rgba(245, 166, 35, 0.06);
+}
+
+/* Premium Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #F5A623, #E87924);
+  color: #0B1118;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 22px rgba(245, 166, 35, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+.btn-outline-gold {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: #F5A623;
+  color: #F5A623;
+  background-color: rgba(245, 166, 35, 0.05);
+}
+
+/* Premium Form Inputs */
+.input-premium {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-premium::placeholder {
+  color: var(--text-muted);
+}
+
+.input-premium:focus {
+  outline: none;
+  border-color: #F5A623;
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.16);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1118;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #29323C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5A623;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
