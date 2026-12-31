@@ -183,6 +183,43 @@ const profile = JSON.parse(fs.readFileSync(path.resolve('src/data/profile.json')
                 Unggah Foto
               </button>
             </div>
+
+            <!-- Interactive Photo Resize & Crop Editor -->
+            <div id="profile-crop-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Edit Ukuran & Posisi Foto</span>
+                <select id="crop-output-size" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  <option value="400">400 × 400 px</option>
+                  <option value="600" selected>600 × 600 px</option>
+                  <option value="800">800 × 800 px</option>
+                  <option value="1000">1000 × 1000 px</option>
+                </select>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <canvas id="profile-crop-canvas" width="180" height="180" class="w-36 h-36 rounded-2xl border border-cyan-500/40 bg-slate-900 shrink-0"></canvas>
+                <div class="flex-1 w-full space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                      <span>Zoom</span>
+                      <span id="crop-zoom-val">100%</span>
+                    </div>
+                    <input id="crop-zoom" type="range" min="1" max="2.5" step="0.05" value="1" class="w-full accent-cyan-500 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                      <span>Posisi Horizontal</span>
+                    </div>
+                    <input id="crop-x" type="range" min="-100" max="100" step="1" value="0" class="w-full accent-cyan-500 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                      <span>Posisi Vertikal</span>
+                    </div>
+                    <input id="crop-y" type="range" min="-100" max="100" step="1" value="0" class="w-full accent-cyan-500 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <div>
             <label for="resumeUrl" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">Tautan CV PDF (Lokal/Url)</label>
@@ -458,11 +495,82 @@ const profile = JSON.parse(fs.readFileSync(path.resolve('src/data/profile.json')
       }
     });
 
-    // Handle Profile Photo Upload
+    // Handle Profile Photo Upload with Resize & Crop Editor
     const uploadProfileImageBtn = document.getElementById('upload-profile-image-btn');
     const profileImageFileInput = document.getElementById('profile-image-file-input') as HTMLInputElement;
     const profileImgPreview = document.getElementById('profile-img-preview') as HTMLImageElement;
     const profileImageInput = document.getElementById('profileImage') as HTMLInputElement;
+    const cropPanel = document.getElementById('profile-crop-panel');
+    const cropCanvas = document.getElementById('profile-crop-canvas') as HTMLCanvasElement;
+    const cropZoom = document.getElementById('crop-zoom') as HTMLInputElement;
+    const cropZoomVal = document.getElementById('crop-zoom-val');
+    const cropX = document.getElementById('crop-x') as HTMLInputElement;
+    const cropY = document.getElementById('crop-y') as HTMLInputElement;
+    const cropOutputSize = document.getElementById('crop-output-size') as HTMLSelectElement;
+
+    let loadedCropImg: HTMLImageElement | null = null;
+
+    function drawCropCanvas(targetCanvas: HTMLCanvasElement, size: number) {
+      if (!loadedCropImg) return;
+      const ctx = targetCanvas.getContext('2d');
+      if (!ctx) return;
+
+      targetCanvas.width = size;
+      targetCanvas.height = size;
+      ctx.clearRect(0, 0, size, size);
+
+      const zoom = parseFloat(cropZoom?.value || '1');
+      const offsetX = parseFloat(cropX?.value || '0') / 100;
+      const offsetY = parseFloat(cropY?.value || '0') / 100;
+
+      const imgRatio = loadedCropImg.width / loadedCropImg.height;
+      let drawW = size * zoom;
+      let drawH = size * zoom;
+      if (imgRatio > 1) {
+        drawW = drawH * imgRatio;
+      } else {
+        drawH = drawW / imgRatio;
+      }
+
+      const maxShiftX = Math.max(0, (drawW - size) / 2);
+      const maxShiftY = Math.max(0, (drawH - size) / 2);
+      const x = (size - drawW) / 2 + offsetX * maxShiftX;
+      const y = (size - drawH) / 2 + offsetY * maxShiftY;
+
+      ctx.drawImage(loadedCropImg, x, y, drawW, drawH);
+    }
+
+    function updateCropPreview() {
+      if (cropZoomVal && cropZoom) {
+        cropZoomVal.textContent = `${Math.round(parseFloat(cropZoom.value) * 100)}%`;
+      }
+      if (cropCanvas) {
+        drawCropCanvas(cropCanvas, 180);
+      }
+    }
+
+    profileImageFileInput?.addEventListener('change', () => {
+      const file = profileImageFileInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedCropImg = img;
+          if (cropZoom) cropZoom.value = '1';
+          if (cropX) cropX.value = '0';
+          if (cropY) cropY.value = '0';
+          cropPanel?.classList.remove('hidden');
+          updateCropPreview();
+        };
+        img.src = e.target?.result as string;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    cropZoom?.addEventListener('input', updateCropPreview);
+    cropX?.addEventListener('input', updateCropPreview);
+    cropY?.addEventListener('input', updateCropPreview);
 
     uploadProfileImageBtn?.addEventListener('click', async () => {
       const file = profileImageFileInput.files?.[0];
@@ -471,8 +579,21 @@ const profile = JSON.parse(fs.readFileSync(path.resolve('src/data/profile.json')
         return;
       }
 
+      let uploadFile: File | Blob = file;
+      if (loadedCropImg) {
+        const outSize = parseInt(cropOutputSize?.value || '600', 10);
+        const offscreen = document.createElement('canvas');
+        drawCropCanvas(offscreen, outSize);
+        const blob = await new Promise<Blob | null>((resolve) =>
+          offscreen.toBlob((b) => resolve(b), 'image/jpeg', 0.92)
+        );
+        if (blob) {
+          uploadFile = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
+        }
+      }
+
       const formData = new FormData();
-      formData.append('profileImage', file);
+      formData.append('profileImage', uploadFile);
 
       try {
         (window as any).showToast('Sedang mengunggah foto profil...', 'info');
